@@ -23,20 +23,10 @@ def save_audio(uploaded_file):
     return temp_file.name
 
 
-def render_progress(status_container, steps, statuses):
-    lines = []
-    for key, label in steps:
-        state = statuses.get(key, "pending")
-        if state == "done":
-            marker = "[x]"
-        elif state == "working":
-            marker = "[...]"
-        elif state == "skipped":
-            marker = "[>]"
-        else:
-            marker = "[ ]"
-        lines.append(f"{marker} {label}")
-    status_container.write("".join(lines))
+def get_active_steps(steps, skip_transcription):
+    if not skip_transcription:
+        return steps
+    return [step for step in steps if step[0] != "transcription"]
 
 
 with st.sidebar:
@@ -72,19 +62,27 @@ if analyze:
         ("routing", "Routing"),
     ]
 
-    statuses = {key: "pending" for key, _ in steps}
-    if not uploaded_audio:
-        statuses["transcription"] = "skipped"
-
     status = st.status("Processing", expanded=True)
-    render_progress(status, steps, statuses)
+    active_steps = get_active_steps(steps, skip_transcription=not uploaded_audio)
+    current_step_slot = status.empty()
+    progress_bar = status.progress(0)
 
     state = dict(initial_state)
+    completed_steps = 0
+    total_steps = len(active_steps)
+    current_step_slot.write(f"Current step: {active_steps[0][1]}")
     for event in graph.stream(initial_state, stream_mode="updates"):
         for node_name, update in event.items():
-            statuses[node_name] = "done"
             state.update(update)
-            render_progress(status, steps, statuses)
+            step_keys = [key for key, _ in active_steps]
+            if node_name in step_keys:
+                completed_steps += 1
+                progress_bar.progress(completed_steps / total_steps)
+                if completed_steps < total_steps:
+                    next_label = active_steps[completed_steps][1]
+                    current_step_slot.write(f"Current step: {next_label}")
+                else:
+                    current_step_slot.write("Current step: Complete")
 
     status.update(label="Complete", state="complete")
     st.session_state["results"] = state
