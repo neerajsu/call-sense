@@ -167,7 +167,13 @@ if results:
     with tabs[3]:
         st.subheader("Routing Decision")
         routing = results.get("routing_decision") or {}
-        st.json(routing)
+        st.text_input("Route to", value=routing.get("route_to", ""), disabled=True)
+        st.text_area(
+            "Reason",
+            value=routing.get("reason", ""),
+            height=120,
+            disabled=True,
+        )
 
         st.divider()
         st.subheader("Manual Override")
@@ -197,6 +203,7 @@ if results:
                 results["audit"] = audit
                 st.session_state["results"] = results
                 st.success("Override applied.")
+                st.rerun()
 
     with tabs[4]:
         st.subheader("Audit Trail")
