@@ -99,12 +99,70 @@ if results:
     with tabs[1]:
         st.subheader("Summary")
         summary = results.get("summary") or {}
-        st.json(summary)
+        st.text_input("Call purpose", value=summary.get("call_purpose", ""), disabled=True)
+        st.text_input("Customer issue", value=summary.get("customer_issue", ""), disabled=True)
+        st.text_area(
+            "Agent actions",
+            value="\n".join(summary.get("agent_actions", [])),
+            height=120,
+            disabled=True,
+        )
+        st.text_input(
+            "Resolution status",
+            value=summary.get("resolution_status", ""),
+            disabled=True,
+        )
+        st.text_input(
+            "Overall sentiment",
+            value=summary.get("overall_sentiment", ""),
+            disabled=True,
+        )
+        st.text_area(
+            "Key quotes",
+            value="\n".join(summary.get("key_quotes", [])),
+            height=140,
+            disabled=True,
+        )
 
     with tabs[2]:
         st.subheader("QA Scores")
         qa_result = results.get("qa_result") or {}
-        st.json(qa_result)
+        scores = qa_result.get("scores", {})
+        st.text_input("Empathy", value=str(scores.get("empathy", "")), disabled=True)
+        st.text_input(
+            "Professionalism", value=str(scores.get("professionalism", "")), disabled=True
+        )
+        st.text_input("Clarity", value=str(scores.get("clarity", "")), disabled=True)
+        st.text_input(
+            "Resolution", value=str(scores.get("resolution", "")), disabled=True
+        )
+        st.text_input(
+            "Compliance", value=str(scores.get("compliance", "")), disabled=True
+        )
+        st.text_area(
+            "Strengths",
+            value="\n".join(qa_result.get("strengths", [])),
+            height=120,
+            disabled=True,
+        )
+        st.text_area(
+            "Improvement areas",
+            value="\n".join(qa_result.get("improvement_areas", [])),
+            height=120,
+            disabled=True,
+        )
+        st.text_area(
+            "Compliance flags",
+            value="\n".join(qa_result.get("compliance_flags", [])),
+            height=120,
+            disabled=True,
+        )
+        st.text_area(
+            "Evidence quotes",
+            value="\n".join(qa_result.get("evidence_quotes", [])),
+            height=140,
+            disabled=True,
+        )
 
     with tabs[3]:
         st.subheader("Routing Decision")
