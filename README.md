@@ -3,6 +3,7 @@
 CallSense is an agentic AI system for call intelligence, QA, and operational routing.
 
 ## Features
+
 - Audio or transcript intake
 - OpenAI Whisper transcription
 - Structured summaries and QA scoring with Pydantic
@@ -10,6 +11,7 @@ CallSense is an agentic AI system for call intelligence, QA, and operational rou
 - Streamlit UI with audit trail
 
 ## Quickstart
+
 1. Create and activate a virtual environment:
 
    ```bash
@@ -22,6 +24,7 @@ CallSense is an agentic AI system for call intelligence, QA, and operational rou
    ```bash
    pip install -r requirements.txt
    ```
+
 3. Create a `.env` file (copy from `.env.example`) and add your OpenAI key:
 
    ```bash
@@ -41,7 +44,10 @@ CallSense is an agentic AI system for call intelligence, QA, and operational rou
    streamlit run app.py
    ```
 
+   Browse and upload call center calls,in home screen, available in /resources folder and get the call sense analysis
+
 ## Architecture
+
 ```
 Streamlit UI
      ↓
@@ -61,6 +67,7 @@ Results + Actions + Audit
 ```
 
 ## Project Layout
+
 - `app.py` Streamlit UI
 - `callsense/` core package
   - `agents/` single-responsibility agents
